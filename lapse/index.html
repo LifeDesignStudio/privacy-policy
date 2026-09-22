@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Lapse</title>
+  <style>
+    body { font-family: -apple-system, sans-serif; max-width: 680px; margin: 40px auto; padding: 0 20px; color: #333; line-height: 1.7; }
+    h1 { font-size: 1.6em; } h2 { font-size: 1.1em; margin-top: 2em; }
+    a { color: #0070f3; }
+    .back { font-size: 0.9em; margin-bottom: 2em; display: block; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.9em; }
+    th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid #eee; }
+    th { background: #f5f5f5; }
+    code { background: #f5f5f5; padding: 1px 4px; border-radius: 3px; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <a class="back" href="../">← All Apps</a>
+  <h1>Privacy Policy — Lapse</h1>
+  <p><strong>Last Updated:</strong> September 22, 2026<br>
+  <strong>Developer:</strong> Life Design Studio</p>
+
+  <h2>1. Overview</h2>
+  <p>Lapse is a Chrome browser extension that finds bookmarks you no longer use — broken links, duplicates, and pages you never open — and helps you remove them safely. This policy explains what data the Extension accesses and how it is used.</p>
+  <p>Lapse has no server and no user account. Every judgement it makes happens on your own computer.</p>
+
+  <h2>2. Data Access</h2>
+  <p>The Extension requests the following Chrome permissions to operate:</p>
+  <table>
+    <tr><th>Permission</th><th>Why it is needed</th></tr>
+    <tr><td><code>bookmarks</code></td><td>Read your bookmarks to analyse them, and move them between folders when you archive or restore</td></tr>
+    <tr><td><code>storage</code></td><td>Store your settings, your "keep permanently" list, and the record of archived bookmarks so they can be restored</td></tr>
+    <tr><td><code>alarms</code></td><td>Run a daily job that refreshes last-visited times and deletes archived bookmarks whose grace period has ended</td></tr>
+    <tr><td><code>history</code></td><td>Read your browsing history once at install, to learn which bookmarks you have opened recently. Chrome keeps roughly 90 days, so without this the Extension could not judge anything for its first three months. History is read only, never modified</td></tr>
+    <tr><td><code>host_permissions: &lt;all_urls&gt;</code><br>(optional)</td><td>Check whether a bookmarked page still exists. Requested when you start a scan, not at install</td></tr>
+  </table>
+
+  <h2>3. Data Storage</h2>
+  <p>All storage is provided by Chrome. The Extension has no database of its own.</p>
+  <p><strong>Synchronised by Chrome</strong> (<code>chrome.storage.sync</code>) across devices where you are signed in, using your own Google account:</p>
+  <ul>
+    <li>Your settings: the unused-period threshold, the archive grace period, and whether notifications are on.</li>
+    <li>The bookmarks you marked "keep permanently", stored as the first 16 hexadecimal characters of the SHA-256 hash of the normalized URL. The hash cannot be reversed into a URL, but it is a stable identifier: someone who had already guessed a URL could use it to confirm that guess.</li>
+  </ul>
+  <p><strong>Local to the device</strong> (<code>chrome.storage.local</code>), never synchronised:</p>
+  <ul>
+    <li>When each bookmarked URL was last visited, as a hash-to-timestamp pair.</li>
+    <li>Records of bookmarks you archived, including their title, URL and original folder, so they can be restored.</li>
+  </ul>
+  <p><strong>Cleared when you close the browser</strong> (<code>chrome.storage.session</code>): the results of your most recent scan.</p>
+  <p>Removing the Extension deletes all of it.</p>
+
+  <h2>4. What the Link Check Does</h2>
+  <p>To tell you whether a bookmark is broken, the Extension sends an HTTP HEAD request (falling back to GET for servers that reject HEAD) to that bookmark's own URL, and reads only the response status.</p>
+  <ul>
+    <li>The request goes to the bookmarked site and to no third party.</li>
+    <li>As when you open the page yourself, that site can see your IP address and that a request was made.</li>
+    <li>No cookies, credentials, identifiers, or information about you are sent.</li>
+    <li>Nothing about the result leaves your computer.</li>
+  </ul>
+  <p>This permission is optional. If you decline it, scanning still reports duplicates, empty bookmarks and unused ones — it simply cannot tell you which links are broken.</p>
+
+  <h2>5. What Is Never Collected</h2>
+  <ul>
+    <li>The Extension does <strong>not</strong> transmit your bookmarks, URLs, titles, or browsing history to any server.</li>
+    <li>The Extension does <strong>not</strong> use analytics, tracking, telemetry, or crash reporting of any kind.</li>
+    <li>The Extension does <strong>not</strong> display advertising, and does not sell or share data.</li>
+    <li>The Extension does <strong>not</strong> require an account or sign-in.</li>
+    <li>The Extension does <strong>not</strong> load any remote code. All code ships inside the package.</li>
+  </ul>
+
+  <h2>6. Deletion of Bookmarks</h2>
+  <p>The Extension never deletes a bookmark without you asking. Archiving moves a bookmark into a "Lapse Archive" folder, where it remains for the grace period you set (30 days by default) and can be restored with one click. Only after that period does the Extension delete it. Bookmarks you marked "keep permanently" are never deleted.</p>
+
+  <h2>7. Third-Party Services</h2>
+  <p>The Extension does not integrate with or send data to any third-party services.</p>
+
+  <h2>8. Children's Privacy</h2>
+  <p>The Extension does not knowingly collect any information from anyone, including children under the age of 13.</p>
+
+  <h2>9. Changes to This Policy</h2>
+  <p>If this policy is updated, the "Last Updated" date above will be revised. Continued use of the Extension after changes constitutes acceptance of the updated policy.</p>
+
+  <h2>10. Contact</h2>
+  <p><a href="mailto:lifedesignstudio42@gmail.com">lifedesignstudio42@gmail.com</a></p>
+</body>
+</html>
